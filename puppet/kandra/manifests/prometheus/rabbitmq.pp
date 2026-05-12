@@ -20,4 +20,5 @@ class kandra::prometheus::rabbitmq {
     require => Exec['enable rabbitmq-prometheus'],
   }
   kandra::firewall_allow { 'rabbitmq': port => '15692' }
+  kandra::teleport::prometheus_app { 'rabbitmq': port => '15692' }
 }

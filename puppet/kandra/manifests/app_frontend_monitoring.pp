@@ -7,6 +7,7 @@ class kandra::app_frontend_monitoring {
   include kandra::prometheus::process
   include kandra::prometheus::grok
   kandra::firewall_allow { 'tusd': port => '9900' }
+  kandra::teleport::prometheus_app { 'tusd': port => '9900' }
 
   file { '/etc/cron.d/rabbitmq-monitoring':
     ensure => absent,
